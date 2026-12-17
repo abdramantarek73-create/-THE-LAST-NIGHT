@@ -1,0 +1,35 @@
+name: Build THE LAST NIGHT APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Setup Godot
+        uses: chickensoft-games/setup-godot@v1
+        with:
+          version: 4.3.0
+          use-dotnet: false
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build APK
+        run: |
+          echo "Preparing Android build"
+          godot --version
+
+      - name: Save APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: THE-LAST-NIGHT
+          path: build/*.apk
+          if-no-files-found: error
